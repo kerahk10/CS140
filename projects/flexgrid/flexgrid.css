@@ -1,0 +1,23 @@
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.itemA
+.itemB
+.itemC
+.itemD
+.item
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 200px;
+    gap: 10px;
+    grid-template-areas:
+        "header1 header2 header3"
+        "main1 main2 main3";
+}
+
+.item {
+    background-color: aliceblue;
+}

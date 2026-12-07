@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <h1>Minecraft Realm</h1>
+    <nav>
+        <a href="../final/index.html">Home</a>
+        <a href="../final/realmbuilds.html">Realm Builds</a>
+        <a href="../final/farms.html">Farms</a>
+        <a href="../final/mobsandbosses.html">Mobs & Bosses</a>
+        <a href="../final/updatehistory.html">Update History</a>
+        <a href="#"aria-current="page">Join Form</a>
+    </nav>
+   </header>
+   <main>
+    <h2>Join Our Realm</h2>
+    <div class="colored-box">
+  <div class="form">
+  <form action="formprocessing.html" method="post" id="myForm">
+    <fieldset>
+      <legend>Account</legend>
+
+      <div class="form-row">
+        <label for="gamertag">Gamertag</label>
+        <input id="gamertag" type="text" name="gamertag" placeholder="gamertag">
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" placeholder="email">
+      </div>
+
+      <div class="form-row">
+        <label for="playstyle">Main Playstyle</label>
+        <select name="playstyle" id="playstyle">
+          <option value="blank">--------</option>
+          <option value="builder">Builder</option>
+          <option value="farmer">Farmer</option>
+          <option value="explorer">Explorer</option>
+          <option value="miner">Miner</option>
+          <option value="redstone">Redstone Operator</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="hours">How often do you play?</label>
+        <div>
+          <input type="radio" id="daily" name="minecraft_frequency" value="daily" required>
+          <label for="daily">Every day</label>
+        </div>
+        <div>
+          <input type="radio" id="weekly" name="minecraft_frequency" value="weekly">
+          <label for="weekly">A few times a week</label>
+        </div>
+        <div>
+          <input type="radio" id="monthly" name="minecraft_frequency" value="monthly">
+          <label for="monthly">A few times a month</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="comments">Build Ideas/Comments</label>
+        <textarea name="comments" id="comments"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="spacer">
+          <input type="submit" value="Sign Up">
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<script>
+  document.getElementById('myForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const gamertag = document.getElementById('gamertag').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const playstyle = document.getElementById('playstyle').value;
+    const frequency = document.querySelector('input[name="minecraft_frequency"]:checked')?.value || '';
+    const comments = document.getElementById('comments').value.trim();
+
+    if (!gamertag || !email) {
+      alert("You need a gamertag and email.");
+      return;
+    }
+
+    const formData = {
+      gamertag: gamertag,
+      email: email,
+      playstyle: playstyle,
+      frequency: frequency,
+      comments: comments
+    };
+
+    console.log(formData);
+    alert("Form Submitted");
+  });
+</script>
+<footer>
+    &copy;Kerah Kahuena 2026
+</footer>
+</body>
+</html>
